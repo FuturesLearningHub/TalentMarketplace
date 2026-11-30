@@ -66,6 +66,15 @@ via onerror if a file is missing. Keep course terms matched to the real
 Oracle UI: Talent Profile (Career Preferences, Skills I have / I'm
 developing), Grow (Careers of Interest), Opportunity Marketplace.
 
+## Internal launch plan (not learner-facing)
+
+`launch-plan/` is the Talent Marketplace 2.0 launch project plan for the working
+team (noindex, not linked from the course). Status lives in
+`launch-plan/status.json`; the page reads it from `main` on
+raw.githubusercontent.com, so status edits on `main` show without a gh-pages
+republish. `TM2-Comms-Cascade-Kit.pdf` is the draft comms cascade and message kit.
+It is outside the learner build: no facilitator rebuild needed for changes there.
+
 ## Editing map
 
 - Copy: `index.html` · Recap: `QUESTIONS` in `assets/js/main.js`

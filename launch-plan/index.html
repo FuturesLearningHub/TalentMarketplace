@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Talent Marketplace 2.0 Launch Plan</title>
+<style>
+@font-face{font-family:'Libre Caslon Display';font-weight:400;src:url('../assets/fonts/libre-caslon-display-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;src:url('../assets/fonts/inter-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:500;src:url('../assets/fonts/inter-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:600 700;src:url('../assets/fonts/inter-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Antonio';font-weight:700;src:url('../assets/fonts/antonio-latin-700-normal.woff2') format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#1C1C1C,#f2efe8);--mute:light-dark(#5c5c5c,#a9a59c);--line:light-dark(#e2ded4,#2e2c28);--panel:light-dark(#f7f5ef,#1b1a18);--gold:#CFAE70;--goldtx:light-dark(#7a5d1c,#CFAE70);--band:#1C1C1C;--done:light-dark(#2f7d4f,#5cbf86);--prog:light-dark(#8a6a1f,#CFAE70);--risk:light-dark(#b45309,#f59e0b);--block:light-dark(#b91c1c,#f87171);--todo:light-dark(#8b8b8b,#7a7770)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:6px}
+h3{font-size:17px;margin:0}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#f4f1ea;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,48px))}
+.lab{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:end}
+.lede{color:#d6d1c6;max-width:62ch;margin-top:14px}
+.lede b{color:#fff;font-weight:600}
+.count{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:end}
+.big{font-family:"Libre Caslon Display",Georgia,serif;font-size:clamp(56px,7vw,84px);line-height:.9;color:var(--gold)}
+.count small{color:#d6d1c6;font-size:14px}
+.tally{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:14px;color:#e6e1d6}
+.tally span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.runway{position:relative;height:200px;margin-top:34px}
+.axis{position:absolute;left:0;right:0;top:95px;height:2px;background:#4a4740}
+.tick{position:absolute;top:89px;font-size:12px;color:#a9a59c;transform:translateX(-50%);padding-top:18px;white-space:nowrap}
+.tick::before{content:"";position:absolute;left:50%;top:0;width:1px;height:14px;background:#4a4740}
+.brk{position:absolute;top:70px;height:52px;background:repeating-linear-gradient(135deg,#2c2a26 0 6px,#232220 6px 12px);border-radius:3px}
+.brk span{position:absolute;bottom:100%;left:0;font-size:12px;color:#a9a59c;white-space:nowrap;padding-bottom:2px}
+.gate{position:absolute;top:96px;transform:translate(-50%,-50%)}
+.gate i{display:block;width:16px;height:16px;background:var(--gold);transform:rotate(45deg)}
+.gate.launch i{width:24px;height:24px;background:#fff;outline:3px solid var(--gold)}
+.gl{position:absolute;left:50%;width:max-content;max-width:150px;font-size:13px;line-height:1.3;color:#f4f1ea}
+.gl b{display:block;color:var(--gold);font-weight:600;white-space:nowrap}
+.gl.up{bottom:24px;transform:translateX(-50%)}
+.gl.dn{top:46px;transform:translateX(-50%)}
+.gate.end .gl{left:auto;right:-8px;transform:none;text-align:right}
+.today{position:absolute;top:58px;height:76px;width:2px;background:#fff;opacity:.8}
+.today span{position:absolute;top:-18px;left:4px;font-size:12px;white-space:nowrap;color:#fff}
+.gates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gates>div{padding:18px 18px 18px 0;border-right:1px solid var(--line)}
+.gates>div+div{padding-left:18px}
+.gates>div:last-child{border-right:0}
+.gates .d{font-weight:700;color:var(--goldtx);white-space:nowrap}
+.gates p{font-size:15px;color:var(--mute);margin-top:4px}
+.gates h3{margin-top:2px}
+.sec{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:18px}
+.sec p{color:var(--mute);max-width:70ch}
+.edit{font-size:14px;color:var(--mute)}
+.stream{margin-top:28px}
+.sh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.sh h3{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:24px}
+.sh span{color:var(--mute);font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) 112px 132px minmax(0,2.2fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row.hd{font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-block:12px 6px}
+.row .who{color:var(--mute)}
+.row .due{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ms{font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}
+.pill select{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 6px;min-height:34px}
+.upd{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{position:relative;height:22px}
+.bar .tr{position:absolute;inset:10px 0 auto 0;height:2px;background:var(--line)}
+.bar .b{position:absolute;top:5px;height:12px;border-radius:3px;background:var(--gold)}
+.bar .m{position:absolute;top:4px;width:13px;height:13px;transform:translateX(-50%) rotate(45deg);background:var(--gold)}
+.bar .ln{position:absolute;top:-10px;bottom:-10px;width:2px;background:var(--ink);opacity:.85}
+.bar .td{position:absolute;top:-10px;bottom:-10px;width:0;border-left:2px dotted var(--mute)}
+.bar .wk{position:absolute;top:-10px;bottom:-10px;background:color-mix(in srgb,var(--mute) 12%,transparent)}
+.axisrow{position:relative;height:18px;font-size:12px;color:var(--mute)}
+.axisrow span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.ppl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.ppl div{padding:12px 0;border-bottom:1px solid var(--line)}
+.ppl b{display:block}
+.ppl span{color:var(--mute);font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td.c{white-space:nowrap}
+td.y{color:var(--goldtx);font-weight:600}
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.dec div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.dec .k{font-size:13px;font-weight:600}
+.dec h3{margin:4px 0 6px}
+.dec p{font-size:15px;color:var(--mute)}
+.dec .meta{margin-top:10px;font-size:14px;color:var(--ink)}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.casc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.casc li{padding:12px 12px 14px 0;border-right:1px solid var(--line)}
+.casc li+li{padding-left:12px}
+.casc li:last-child{border-right:0}
+.casc .n{font-family:Antonio,"Arial Narrow",sans-serif;font-weight:700;font-size:13px;color:var(--goldtx)}
+.casc b{display:block;font-size:15px;line-height:1.25;margin:2px 0 4px}
+.casc .d{font-weight:600;font-size:14px;white-space:nowrap}
+.casc p{font-size:14px;color:var(--mute);margin-top:4px}
+.kit{display:inline-flex;align-items:center;min-height:44px;background:var(--band);color:#fff;border:2px solid var(--gold);border-radius:8px;padding:8px 16px;font-weight:600;font-size:15px;text-decoration:none}
+.kit:hover{background:#000}
+@media(max-width:1000px){.casc{grid-template-columns:repeat(4,minmax(0,1fr))}.casc li:nth-child(4){border-right:0}.casc li:nth-child(5){padding-left:0}.casc li:nth-child(n+5){border-top:1px solid var(--line)}}
+@media(max-width:600px){.casc{grid-template-columns:minmax(0,1fr)}.casc li,.casc li+li{padding:10px 0;border-right:0;border-top:1px solid var(--line)}}
+@media(max-width:1000px){.row{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 112px 132px}.bar,.row .bc,.axiswrap{display:none}}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}.gates{grid-template-columns:repeat(2,minmax(0,1fr))}.gates>div:nth-child(2){border-right:0}.gates>div:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.gates>div:nth-child(4){border-top:1px solid var(--line)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.row.hd{display:none}.row .who{grid-column:1}.row .due{grid-column:2;grid-row:1}.row .st{grid-column:2;grid-row:2;justify-self:end}.ppl{grid-template-columns:minmax(0,1fr)}.gl{max-width:110px;font-size:12px}table{font-size:13px}th,td{padding:6px 4px}.runway{height:210px}.brk span{display:none}.tick:first-of-type{transform:none}.tick:first-of-type::before{left:0}}
+.wk2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list .w{color:var(--mute);font-size:14px}
+.list .dd{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.list .ss{justify-self:end}
+.empty{color:var(--mute);font-size:15px;padding:10px 0}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 4px}
+.pick select,.faqs input{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
+.faqs input{width:100%;max-width:560px;margin:6px 0 14px}
+.faq{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:16px;list-style-position:outside}
+.faq summary:hover{color:var(--goldtx)}
+.faq div{padding:0 0 16px;color:var(--ink);max-width:75ch;font-size:15px}
+.faq div p+p{margin-top:8px}
+.note2{display:block;font-size:12px;color:var(--mute);max-width:220px}
+.askbtn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;background:var(--band);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:12px 20px;font:600 15px Inter,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.askbtn:hover{background:#000}
+a{color:var(--goldtx)}
+.foot a{color:var(--goldtx)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:820px){.wk2{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <div class="lab">Project plan · working team · internal, do not share outside the project</div>
+    <h1>Talent Marketplace 2.0 launches Wednesday, January 13</h1>
+    <p class="lede"><b>Two launches on one day.</b> ELT search opens to university leaders, and all staff get the renamed Talent Marketplace 2.0 course and Oracle awareness push. Gigs are a later phase. The gate that matters most: <b>VUIT approval by January 6.</b></p>
+   </div>
+   <div class="count">
+    <div class="big" id="days">44</div>
+    <small id="dayslab">days to launch</small>
+    <div class="tally" id="tally"></div>
+   </div>
+  </div>
+  <div class="runway" id="runway" aria-label="Launch timeline from November 30 to January 29"></div>
+ </div>
+</header>
+
+<section class="band" style="padding-bottom:0">
+ <div class="wrap gates" id="gates"></div>
+</section>
+
+<section class="band">
+ <div class="wrap wk2">
+  <div>
+   <h2>Due in the next 7 days</h2>
+   <p style="color:var(--mute)">Open tasks starting or due between today and a week from today, plus anything at risk or blocked.</p>
+   <ul class="list" id="week"></ul>
+  </div>
+  <div>
+   <h2>My tasks</h2>
+   <div class="pick"><label for="who">Show tasks for</label><select id="who"></select></div>
+   <ul class="list" id="mine"></ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec">
+   <div><h2>Who does what, by when</h2><p>Every task has one owner and a due date. Dates after today are proposed and move only when the owner says so.</p></div>
+   <div class="edit" id="editnote">Loading status...</div>
+  </div>
+  <div class="row hd"><span>Task</span><span>Owner</span><span>Due</span><span>Status</span><div class="axiswrap"><div class="axisrow" id="axis"></div></div></div>
+  <div id="streams"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap grid2">
+  <div>
+   <h2>The team</h2>
+   <p style="color:var(--mute);margin-bottom:8px">Others join for specific tasks; ask Matt before adding owners.</p>
+   <div class="ppl" id="ppl"></div>
+  </div>
+  <div>
+   <h2>Who hears about it, where</h2>
+   <p style="color:var(--mute);margin-bottom:8px">Proposed send dates. Whitney confirms them in the comms plan by Dec 11.</p>
+   <div class="scroll"><table id="aud"></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="sec">
+   <div><h2>Communications cascade</h2><p>Each group hears before the people it supports, in the same words. Nothing public before Jan 13. The message kit has the ready text for every step.</p></div>
+   <a class="kit" href="TM2-Comms-Cascade-Kit.pdf">Download the message kit (PDF, draft)</a>
+  </div>
+  <ol class="casc" id="casc"></ol>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Open decisions and risks</h2>
+  <p style="color:var(--mute);margin-bottom:18px">Each has an owner and a date it must be settled by.</p>
+  <div class="dec" id="dec"></div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0" id="faq">
+ <div class="wrap faqs">
+  <h2>Questions and answers</h2>
+  <p style="color:var(--mute)">Answers come from this plan. If yours is not here, ask Matt, and it gets added.</p>
+  <input id="fq" type="search" placeholder="Search questions, for example VUIT, Gigs, managers" aria-label="Search questions">
+  <div id="faqlist"></div>
+  <p class="empty" id="fnone" hidden>No question matches. Ask Matt, or the owner of the task in the schedule above.</p>
+ </div>
+</section>
+
+<footer class="band foot"><div class="wrap">
+ <p>Owner: Matt. Executive owner: Sydney. Winter break dates are assumed; confirm against the university calendar.</p>
+ <p style="margin-top:8px"><b>Updating status:</b> edit <a href="https://github.com/FuturesLearningHub/TalentMarketplace/edit/main/launch-plan/status.json">launch-plan/status.json on GitHub</a>, change a task's <code>state</code> (done, prog, todo, risk, block), add a short <code>note</code> if useful, update <code>updated</code> and <code>updated_by</code>, and commit. The page picks it up within about five minutes. Or send the change to Matt.</p>
+</div></footer>
+
+<a class="askbtn" href="#faq">Questions</a>
+
+<script>
+{
+const START=new Date('2026-11-30T12:00'),END=new Date('2027-01-29T12:00'),LAUNCH='2027-01-13';
+const D=s=>new Date(s+'T12:00');
+const pct=s=>Math.max(0,Math.min(100,(D(s)-START)/(END-START)*100));
+const span=t=>{const a=D(t.a),b=D(t.b);return fmt(t.a)+' to '+(a.getMonth()===b.getMonth()?b.getDate():fmt(t.b))};
+const fmt=s=>D(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATES={done:['Done','--done'],prog:['In progress','--prog'],todo:['Not started','--todo'],risk:['At risk','--risk'],block:['Blocked','--block']};
+const STREAMS=[
+ {id:'elt',name:'ELT search',lead:'Matt',aud:'University leaders only',why:'The search portal where leaders find talent and move people. Prototype is built on sample data; real data needs VUIT.'},
+ {id:'ora',name:'Oracle',lead:'Justin and Vani',aud:'All staff',why:'What staff use on Jan 13: Talent Profile, Career Preferences, Skills, Opportunity Marketplace. Gigs come later.'},
+ {id:'crs',name:'Staff course',lead:'Hailey',aud:'All staff',why:'The existing Talent Marketplace course and cheatsheet, renamed to Talent Marketplace 2.0.'},
+ {id:'com',name:'Communications',lead:'Whitney',aud:'ELT, CoS, VBOM, USAC, Campus Partners, managers, all staff',why:'Who hears what, when, through MyEmma, MyVU, Oracle, meetings and forums.'}];
+const TASKS=[
+ ['e1','elt','Clickable ELT search prototype built','Matt','2026-11-30','2026-11-30','done',1],
+ ['e2','elt','Prepare the ask: scope, data needed, hosting, sign in','Matt','2026-12-01','2026-12-09','todo'],
+ ['e3','elt','Planning meeting with Kosha','Matt, Kosha','2026-12-10','2026-12-10','todo',1],
+ ['e4','elt','Submit request to VUIT (data access, hosting, sign in, security review)','Matt','2026-12-11','2026-12-15','todo'],
+ ['e5','elt','VUIT review and OK','VUIT (Matt drives)','2026-12-15','2027-01-06','todo',1],
+ ['e6','elt','Load approved data into ELT search and retest','Matt with VUIT','2027-01-06','2027-01-11','todo'],
+ ['e7','elt','Sydney walkthrough and go decision','Sydney','2027-01-11','2027-01-11','todo',1],
+ ['e8','elt','ELT search opens to leaders','Matt','2027-01-13','2027-01-13','todo',1],
+ ['o1','ora','Confirm what is live in Oracle on Jan 13','Justin, Vani','2026-12-01','2026-12-11','todo'],
+ ['o2','ora','Configure and test any changes','Justin, Vani','2026-12-11','2026-12-18','todo'],
+ ['o3','ora','Fresh Oracle screenshots for the course job aid','Justin, Vani','2027-01-04','2027-01-06','todo'],
+ ['o4','ora','Oracle announcement or banner ready','Justin, Vani','2027-01-06','2027-01-12','todo'],
+ ['c1','crs','Staff course and cheatsheet built','Matt','2026-11-30','2026-11-30','done',1],
+ ['c2','crs','Rename course and cheatsheet to Talent Marketplace 2.0','Hailey','2026-12-01','2026-12-11','todo'],
+ ['c3','crs','Content review with Sydney','Sydney, Hailey','2026-12-14','2026-12-17','todo'],
+ ['c4','crs','Content freeze before winter break','Hailey','2026-12-22','2026-12-22','todo',1],
+ ['c5','crs','Swap in new screenshots; final check of links and Gigs caveats','Hailey','2027-01-06','2027-01-08','todo'],
+ ['c6','crs','Course published to all staff','Matt','2027-01-13','2027-01-13','todo',1],
+ ['m1','com','Comms plan: audiences, channels, send dates','Whitney','2026-12-01','2026-12-11','todo'],
+ ['m2','com','Draft messages for each audience','Whitney, Hailey','2026-12-11','2026-12-18','todo'],
+ ['m3','com','Sydney approves messages','Sydney','2026-12-18','2026-12-22','todo'],
+ ['m4','com','Schedule MyEmma sends and MyVU story','Whitney','2027-01-04','2027-01-08','todo'],
+ ['m5','com','Brief ELT and Chiefs of Staff','Sydney, Matt','2027-01-05','2027-01-08','todo'],
+ ['m6','com','Brief VBOM, USAC and Campus Partners','Matt, Whitney','2027-01-05','2027-01-12','todo'],
+ ['m7','com','Manager heads up via MyEmma','Whitney','2027-01-11','2027-01-11','todo',1],
+ ['m8','com','Launch day: all staff MyEmma, MyVU story, Oracle banner','Whitney','2027-01-13','2027-01-13','todo',1],
+ ['m9','com','Post launch check in and forum Q&A','Matt, Hailey','2027-01-14','2027-01-27','todo']
+].map(([id,s,t,who,a,b,st,ms])=>({id,s,t,who,a,b,st,ms:!!ms}));
+const GATES=[
+ {d:'2026-12-10',t:'Plan the ask with Kosha',p:'Agree what we need from VUIT: data, hosting, sign in.',who:'Matt',pos:'up'},
+ {d:'2026-12-22',t:'Content freeze',p:'Course renamed, messages approved by Sydney, before winter break.',who:'Hailey, Whitney',pos:'dn'},
+ {d:'2027-01-06',t:'VUIT go or no-go',p:'Real data in ELT search, or launch it as a guided demo.',who:'Sydney decides',pos:'up'},
+ {d:LAUNCH,t:'Launch',p:'ELT search to leaders. Course and Oracle push to all staff.',who:'Everyone',pos:'dn',launch:1}];
+const PEOPLE=[['Sydney','Executive owner. Approves content and messages, makes the Jan 6 go or no-go call.'],['Matt','Owns the project. Runs this plan, ELT search, and the VUIT ask.'],['Hailey','Launch support and content. Renames and finalizes the course.'],['Whitney','Communications. Comms plan, messages, MyEmma and MyVU.'],['Justin and Vani','Oracle configuration, screenshots, in-Oracle announcement.'],['Kosha','Dec 10 planning partner for the VUIT ask.'],['VUIT','Reviews and approves data, hosting and sign in for ELT search.']];
+const CH=['MyEmma','MyVU','Oracle','Meetings','Forums'];
+const AUD=[['ELT','','','','Jan 5 to 8 briefing',''],['Chiefs of Staff','','','','Jan 5 to 8 briefing',''],['VBOM','','','','Jan 5 to 12',''],['USAC','','','','Jan 5 to 12',''],['Campus Partners','','','','Jan 5 to 12','After launch'],['Managers','Jan 11 heads up','','Jan 13','',''],['All staff','Jan 13','Jan 13','Jan 13 banner','','Jan 14 to 27']];
+const DEC=[
+ {k:'Critical gate',t:'Does VUIT approve real data by Jan 6?',p:'If not, ELT search opens on Jan 13 as a guided demo with sample data, and real data follows in a later phase. Leaders should hear the same message either way.',who:'Sydney',by:'Jan 6'},
+ {k:'Decision',t:'When do Gigs launch?',p:'Gigs are out of the Jan 13 launch. The course keeps its "not launched yet" caveats until a date is set and Gigs are live.',who:'Sydney',by:'Date to be set'},
+ {k:'Decision',t:'How do we name the pieces under 2.0?',p:'Everything is Talent Marketplace 2.0. Agree how we refer to ELT search, the Oracle side, and the existing Talent Marketplace Tool so every message matches.',who:'Matt with Whitney',by:'Dec 11'},
+ {k:'Risk',t:'Winter break leaves little January time',p:'About six working days between return and launch. Anything needing approval must be done by the Dec 22 freeze.',who:'Matt',by:'Dec 22'},
+ {k:'Risk',t:'ELT search sign in',p:'The prototype uses a shared password today. VUIT decides the sign in approach; it cannot go to leaders with a shared password and real data.',who:'Matt',by:'Jan 6'}];
+
+let LIVE={},META=null;
+const today=new Date();const todayISO=today.toISOString().slice(0,10);
+const statusOf=t=>(LIVE[t.id]&&STATES[LIVE[t.id].state])?LIVE[t.id].state:t.st;
+const dot=k=>`<span class="dot" style="background:var(${STATES[k][1]})"></span>`;
+
+function header(){
+ const d=Math.ceil((D(LAUNCH)-D(todayISO))/864e5);
+ document.getElementById('days').textContent=d>0?d:(d===0?'Today':'Live');
+ document.getElementById('dayslab').textContent=d>0?(d===1?'day to launch':'days to launch'):(d===0?'is launch day':'launched Jan 13');
+ const c={};TASKS.forEach(t=>{const s=statusOf(t);c[s]=(c[s]||0)+1});
+ document.getElementById('tally').innerHTML=Object.keys(STATES).filter(k=>c[k]).map(k=>`<span>${dot(k)}${c[k]} ${STATES[k][0].toLowerCase()}</span>`).join('');
+}
+function runway(){
+ const ticks=['2026-11-30','2026-12-07','2026-12-14','2026-12-21','2026-12-28','2027-01-04','2027-01-11','2027-01-18','2027-01-25'];
+ const tp=pct(todayISO);
+ document.getElementById('runway').innerHTML=
+  `<div class="brk" style="left:${pct('2026-12-24')}%;width:${pct('2027-01-02')-pct('2026-12-24')}%"><span>Winter break (assumed)</span></div><div class="axis"></div>`+
+  ticks.map((t,i)=>`<span class="tick" style="left:${pct(t)}%;${i%2&&innerWidth<600?'visibility:hidden':''}">${fmt(t)}</span>`).join('')+
+  (todayISO>='2026-11-30'&&todayISO<='2027-01-29'&&tp>2?`<div class="today" style="left:${tp}%"><span>Today</span></div>`:'')+
+  GATES.map(g=>`<div class="gate${g.launch?' launch':''}" style="left:${pct(g.d)}%"><i></i><div class="gl ${g.pos}"><b>${fmt(g.d)}</b>${g.t}</div></div>`).join('');
+}
+function gates(){document.getElementById('gates').innerHTML=GATES.map(g=>`<div><span class="d">${fmt(g.d)}</span><h3>${g.t}</h3><p>${g.p}</p><p style="color:var(--ink);font-size:14px;margin-top:6px">${g.who}</p></div>`).join('')}
+function axis(){document.getElementById('axis').innerHTML=['2026-12-01','2026-12-15','2027-01-01','2027-01-13'].map(t=>`<span style="left:${pct(t)}%">${fmt(t)}</span>`).join('')}
+function bar(t){
+ const L=pct(LAUNCH),tp=pct(todayISO);
+ const mark=t.a===t.b?`<span class="m" style="left:${pct(t.a)}%"></span>`:`<span class="b" style="left:${pct(t.a)}%;width:${Math.max(1.5,pct(t.b)-pct(t.a))}%"></span>`;
+ return `<div class="bar"><span class="wk" style="left:${pct('2026-12-24')}%;width:${pct('2027-01-02')-pct('2026-12-24')}%"></span><span class="tr"></span><span class="ln" style="left:${L}%"></span>${tp>0&&tp<100?`<span class="td" style="left:${tp}%"></span>`:''}${mark}</div>`;
+}
+function statusCell(t){
+ const s=statusOf(t),l=LIVE[t.id];
+ const note=l&&l.note?`<span class="note2">${esc(l.note)}</span>`:'';
+ return `<span class="pill">${dot(s)}${STATES[s][0]}</span>${note}`;
+}
+function streams(){
+ document.getElementById('streams').innerHTML=STREAMS.map(s=>`<div class="stream"><div class="sh"><h3>${s.name}</h3><span>Lead: ${s.lead}</span><span>Audience: ${s.aud}</span></div><p style="color:var(--mute);font-size:15px;margin:8px 0 2px">${s.why}</p>`+
+  TASKS.filter(t=>t.s===s.id).map(t=>`<div class="row"><span class="${t.ms?'ms':''}">${t.t}</span><span class="who">${t.who}</span><span class="due">${t.a===t.b||t.id==='e1'||t.id==='c1'?fmt(t.b):span(t)}</span><span class="st">${statusCell(t)}</span><div class="bc">${bar(t)}</div></div>`).join('')+`</div>`).join('');
+}
+const CASC=[['Step 0','Core team and Sydney','By Dec 22','Messages approved. Whitney owns, Sydney approves.'],['Step 1','ELT','Jan 5 to 8','Sydney briefs with an ELT search demo.'],['Step 2','Chiefs of Staff','Jan 5 to 8','Sydney and Matt brief; CoS brief their areas.'],['Step 3','VBOM, USAC, Campus Partners','Jan 5 to 12','Matt and Whitney at standing meetings.'],['Step 4','Managers','Mon, Jan 11','MyEmma heads up from Sydney.'],['Step 5','All staff','Wed, Jan 13','MyEmma, MyVU story, Oracle banner.'],['Step 6','Follow up','Jan 14 to 27','Open forums and FAQ. Matt and Hailey.']];
+function rest(){
+ document.getElementById('casc').innerHTML=CASC.map(c=>`<li><span class="n">${c[0]}</span><b>${c[1]}</b><span class="d">${c[2]}</span><p>${c[3]}</p></li>`).join('');
+ document.getElementById('ppl').innerHTML=PEOPLE.map(p=>`<div><b>${p[0]}</b><span>${p[1]}</span></div>`).join('');
+ document.getElementById('aud').innerHTML=`<thead><tr><th>Audience</th>${CH.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`+AUD.map(r=>`<tr><td class="c"><b>${r[0]}</b></td>${r.slice(1).map(v=>`<td class="${v?'y':''}">${v||''}</td>`).join('')}</tr>`).join('')+`</tbody>`;
+ document.getElementById('dec').innerHTML=DEC.map(d=>`<div><span class="k" style="color:var(${d.k==='Critical gate'?'--block':d.k==='Risk'?'--risk':'--goldtx'})">${d.k}</span><h3>${d.t}</h3><p>${d.p}</p><p class="meta">Owner: <b>${d.who}</b> · Settle by: <b>${d.by}</b></p></div>`).join('');
+}
+
+const dueTxt=t=>t.a===t.b||t.id==='e1'||t.id==='c1'?fmt(t.b):span(t);
+const li=t=>`<li><span>${t.t}</span><span class="dd">${dueTxt(t)}</span><span class="w">${t.who}</span><span class="ss">${statusCell(t)}</span></li>`;
+function week(){
+ const end=new Date(D(todayISO).getTime()+7*864e5).toISOString().slice(0,10);
+ const ts=TASKS.filter(t=>{const s=statusOf(t);if(s==='done')return false;if(s==='risk'||s==='block')return true;return t.a<=end&&t.b>=todayISO}).sort((a,b)=>a.b<b.b?-1:1);
+ document.getElementById('week').innerHTML=ts.length?ts.map(li).join(''):'<li class="empty">Nothing open in the next 7 days.</li>';
+}
+const PPL=['Matt','Sydney','Hailey','Whitney','Justin','Vani','Kosha','VUIT'];
+const whoSel=document.getElementById('who');
+whoSel.innerHTML=PPL.map(p=>`<option>${p}</option>`).join('');
+try{const v=localStorage.getItem('tm2who');if(v&&PPL.includes(v))whoSel.value=v}catch(e){}
+whoSel.onchange=()=>{try{localStorage.setItem('tm2who',whoSel.value)}catch(e){};mine()};
+function mine(){
+ const p=whoSel.value;
+ const ts=TASKS.filter(t=>t.who.includes(p)).sort((a,b)=>a.b<b.b?-1:1);
+ document.getElementById('mine').innerHTML=ts.length?ts.map(li).join(''):'<li class="empty">No tasks assigned.</li>';
+}
+const FAQ=[
+ ['What launches on January 13?','<p>Two things on one day. <b>ELT search</b> opens to university leaders. <b>All staff</b> get the Talent Marketplace 2.0 course (the existing course, renamed) and an awareness push for the career tools in Oracle: Talent Profile, Career Preferences, Skills and Opportunity Marketplace.</p>'],
+ ['Who gets ELT search?','<p>University leaders only (ELT, levels E1 to E3). It is never mentioned in staff or manager messages.</p>'],
+ ['What has to happen before ELT search can use real data?','<p>Matt prepares the ask (by Dec 9), plans it with Kosha on <b>Dec 10</b>, and submits the request to VUIT by Dec 15: data access, hosting, sign in and security review. VUIT must approve by <b>Jan 6</b>. Approved data is loaded and retested Jan 6 to 11, and Sydney makes the go decision on Jan 11.</p>'],
+ ['What happens if VUIT does not approve by January 6?','<p>ELT search still opens on Jan 13, but as a guided demo on sample data. Real data follows in a later phase. Sydney makes the call on Jan 6, and the ELT talking points in the message kit have a fallback line for this case.</p>'],
+ ['Why are Gigs not in this launch?','<p>Gigs are a later phase with no date yet; Sydney owns that decision. Until Gigs are live, the course keeps its "not launched yet" caveats. If anyone asks, say "Gigs are coming later" and give no date.</p>'],
+ ['What is the communications cascade order?','<p>Each group hears before the people it supports. Step 0: core team and Sydney approve messages by Dec 22. Step 1: ELT, Jan 5 to 8. Step 2: Chiefs of Staff, Jan 5 to 8. Step 3: VBOM, USAC and Campus Partners, Jan 5 to 12. Step 4: managers, Jan 11. Step 5: all staff, Jan 13. Step 6: forums and FAQ, Jan 14 to 27.</p>'],
+ ['When do managers hear about it?','<p>Monday, Jan 11, through a MyEmma heads up from Sydney, two days before staff. It asks them to take the course and be ready for growth conversations.</p>'],
+ ['Where is the text for each message?','<p>In the <a href="TM2-Comms-Cascade-Kit.pdf">message kit PDF</a>: ELT talking points, Chiefs of Staff note, partner pre-read, manager email, all-staff email, MyVU outline and Oracle banner. It is a draft until Sydney approves it on Dec 22. Highlighted placeholders still need filling.</p>'],
+ ['What should we never say?','<p>Any length for the internal-first window. That managers are notified when staff look or declare interest. That a Gig leads to a transfer, or a date for Gigs. That staff are entitled to an internal role. "Transfer portal" or old program names. Anything about ELT search to staff or managers.</p>'],
+ ['Can anything go public before January 13?','<p>No. Steps 1 to 4 are internal briefings. No MyVU story, social post or all-staff mention until launch day.</p>'],
+ ['Who approves content and messages?','<p>Sydney, the executive owner. Course content review is Dec 14 to 17, and message approval is due by Dec 22.</p>'],
+ ['What is the content freeze?','<p>Dec 22, before winter break. The course must be renamed and all messages approved by then, because there are only about six working days in January before launch.</p>'],
+ ['Is the course being renamed?','<p>Yes. Hailey renames the course and cheatsheet to Talent Marketplace 2.0 by Dec 11, swaps in new Oracle screenshots Jan 6 to 8, and checks every link before the Jan 13 publish.</p>'],
+ ['What will be live in Oracle on January 13?','<p>Justin and Vani confirm by Dec 11, configure and test by Dec 18, deliver fresh screenshots by Jan 6, and have the Oracle banner ready by Jan 12. The plan assumes Talent Profile, Career Preferences, Skills and Opportunity Marketplace; not Gigs.</p>'],
+ ['What do we call each piece?','<p>Everything is Talent Marketplace 2.0. How we refer to ELT search, the Oracle side and the existing Talent Marketplace Tool is an open decision for Matt and Whitney by Dec 11.</p>'],
+ ['Does ELT search show what staff keep private?','<p>It must not. Staff are told their skill map is private and managers are not notified when they explore. The exact data ELT search uses depends on VUIT, and Matt confirms the privacy wording with VUIT by Jan 6.</p>'],
+ ['How do I update my task status?','<p>Edit <a href="https://github.com/FuturesLearningHub/TalentMarketplace/edit/main/launch-plan/status.json">status.json on GitHub</a>, or send the change to Matt. See the note at the bottom of this page.</p>'],
+ ['Who do I ask if my question is not here?','<p>Matt, the project owner, or the owner listed on the task. New questions get added here.</p>']];
+const fl=document.getElementById('faqlist');
+fl.innerHTML=FAQ.map(f=>`<details class="faq"><summary>${f[0]}</summary><div>${f[1]}</div></details>`).join('');
+document.getElementById('fq').addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();let n=0;
+ [...fl.children].forEach((d,i)=>{const hit=!q||(FAQ[i][0]+' '+FAQ[i][1]).toLowerCase().includes(q);d.hidden=!hit;if(hit)n++;if(q&&hit)d.open=true;if(!q)d.open=false});
+ document.getElementById('fnone').hidden=n>0;
+});
+
+function render(){header();runway();streams();week();mine()}
+gates();axis();rest();render();
+let rw;const ro=new ResizeObserver(()=>{clearTimeout(rw);rw=setTimeout(runway,80)});ro.observe(document.body);
+
+
+async function loadStatus(){
+ const note=document.getElementById('editnote');
+ const srcs=['https://raw.githubusercontent.com/FuturesLearningHub/TalentMarketplace/main/launch-plan/status.json','status.json'];
+ for(const u of srcs){
+  try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)continue;const j=await r.json();
+   META=j;LIVE=(j&&typeof j.tasks==='object'&&j.tasks)||{};
+   note.textContent='Status as of '+(j.updated?fmt(String(j.updated).slice(0,10)):'unknown')+(j.updated_by?', updated by '+j.updated_by:'')+'.';
+   render();return;}catch(e){}
+ }
+ note.textContent='Status file could not load. Showing the plan as written.';
+}
+loadStatus();
+}
+</script>
+</body>
+</html>
